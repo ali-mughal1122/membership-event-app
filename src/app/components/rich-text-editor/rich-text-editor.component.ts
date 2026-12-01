@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { sanitizeHtml } from '../../core/html-sanitize';
 
 @Component({
   selector: 'app-rich-text-editor',
@@ -208,14 +209,15 @@ export class RichTextEditorComponent implements ControlValueAccessor, OnChanges 
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['value'] && this.editorRef) {
-      if (this.editorRef.nativeElement.innerHTML !== this.value) {
-        this.editorRef.nativeElement.innerHTML = this.value || '';
+      const safe = sanitizeHtml(this.value);
+      if (this.editorRef.nativeElement.innerHTML !== safe) {
+        this.editorRef.nativeElement.innerHTML = safe || '';
       }
     }
   }
 
   writeValue(val: string): void {
-    this.value = val || '';
+    this.value = sanitizeHtml(val || '');
     if (this.editorRef) {
       this.editorRef.nativeElement.innerHTML = this.value;
     }
@@ -230,7 +232,7 @@ export class RichTextEditorComponent implements ControlValueAccessor, OnChanges 
   }
 
   onInput() {
-    const html = this.editorRef.nativeElement.innerHTML;
+    const html = sanitizeHtml(this.editorRef.nativeElement.innerHTML);
     this.value = html;
     this.onChange(html);
     this.valueChange.emit(html);

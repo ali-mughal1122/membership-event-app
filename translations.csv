@@ -68,7 +68,7 @@ nav.memberships,Memberships,Medlemskaber
 nav.my_profile,My Profile,Min profil
 nav.sign_in,Sign In,Log ind
 home.about.btn,About us,Om os
-home.about.desc,"We are a taxi association that offers advice and the creation of cheap electricity contracts, cheaper insurance and better pension agreements for our members. We also work to bring taxi drivers together to strengthen the industry.","Vi er en taxiforening, der tilbyder rådgivning og oprettelse af billige elaftaler, billigere forsikringer og bedre pensionsaftaler for vores medlemmer. Vi arbejder også for at samle taxachauffører for at styrke branchen."
+home.about.desc,"Welcome to Taxiterminalen. Your preferred platform for the clothing industry. The purpose is to strengthen the taxi industry and maintain healthy development in the industry.","Velkommen til Taxiterminalen. Din fortrukne platform for taxi branchen. Formål er at styrke taxibranchen og bevare en sund udvikling i branchen."
 home.about.title,About the Taxi Terminal,Om Taxiterminalen
 home.benefits.card1_desc,Connect with like-minded individuals and industry leaders in our exclusive network.,Få kontakt med ligesindede og brancheledere i vores eksklusive netværk.
 home.benefits.card1_title,Vibrant Community,Levende fællesskab
@@ -77,14 +77,14 @@ home.benefits.card2_title,Exclusive Resources,Eksklusive ressourcer
 home.benefits.card3_desc,"Attend interactive workshops, global conferences, and VIP networking mixers.","Deltag i interaktive workshops, konferencer og netværksmøder."
 home.benefits.card3_title,Premier Events,Førsteklasses begivenheder
 home.benefits.desc,"We are a leading organization dedicated to fostering growth, networking, and innovation. Through our membership programs and dynamic events, we provide the platform you need to succeed.","Vi er en førende organisation dedikeret til at fremme vækst, netværk og innovation. Gennem vores medlemskabsprogrammer og dynamiske arrangementer giver vi dig platformen til succes."
-home.benefits.title,Empowering Professionals,Styrker fagfolk
+home.benefits.title,Empowering taxi industry,Styrker taxibranchen
 home.benefits.title_accent,Worldwide,I hele landet
 home.events.past_events,Past Events,Tidligere begivenheder
 home.events.sub,"Join our community workshops, networking nights, and special industry events.","Deltag i vores workshops, netværksaftener og særlige branchebegivenheder."
 home.events.title,Upcoming & Past Events,Kommende & tidligere begivenheder
 home.events.view_all,View all events,Se alle begivenheder
-home.features.feature1_desc,Value is an expression of something or someone that is considered significant or important.,"Værdi er et udtryk for noget eller nogen, der anses for væsentlig eller vigtig."
-home.features.feature1_title,Cheap electricity deals,Billige elaftaler
+home.features.feature1_desc,"Contact Attorney Kristian Svith to review your compensation case. Remember and provide your member number for member benefits.","Kontakt Advokat Kristian Svith for at gennemgå din erstatningssag. husk og oplys din medlems nr. for medlemsfordele."
+home.features.feature1_title,Compensation case for traffic accidents,Erstatningssag ved trafikuheld
 home.features.feature2_desc,"Value is a subjective and individual perception of something, which can be based on various factors such as morality, culture and","Værdi er en individuel opfattelse af noget, som kan baseres på faktorer som moral og kultur"
 home.features.feature2_title,Better pension agreement,Bedre pensionsaftale
 home.features.feature3_desc,Value is a subjective perception of something that is considered important or significant.,"Værdi er en subjektiv opfattelse af noget, der anses for vigtigt eller væsentligt."
@@ -116,19 +116,27 @@ home.reviews.write_review,Write a Review,Skriv en anmeldelse
 home.reviews.your_feedback,Your Feedback,Din feedback
 home.reviews.your_rating,Your Rating,Din bedømmelse
 home.services.all_btn,All services,Alle ydelser
-home.services.headline,"Welcome to Taxiterminalen - your association for taxi drivers and advice on cheap electricity contracts, insurance and pension agreements. We specialize in bringing taxi drivers together and ensuring better conditions for our members.","Velkommen til Taxiterminalen - din forening for taxachauffører og rådgivning om billige elaftaler, forsikrings- og pensionsaftaler. Vi er specialiserede i at samle taxachauffører og sikre bedre vilkår for vores medlemmer."
+home.services.headline,"As our member, you will get your own login, so you can use our chat and other services.","Som vores medlem får du din egen log ind, således du få mulighed for at benyttes vores chat samt øvrige services."
 home.services.item1,Advice on taxi legislation,Rådgivning om taxilovgivning
 home.services.item2,Setting up a taxi business,Etablering af taxavirksomhed
 home.services.item3,Better pension agreements for truckers and drivers,Bedre pensionsaftaler for vognmænd og chauffører
-home.services.sub,"We offer professional advice and assistance in setting up a taxi business, as well as advantages on electricity contracts, insurance and pension agreements for our members. We bring taxi drivers together and ensure better conditions for the entire industry.","Vi tilbyder professionel rådgivning og bistand til etablering af taxavirksomhed samt fordele på elaftaler, forsikring og pension for vores medlemmer. Vi samler taxachauffører og sikrer bedre vilkår for branchen."
+home.services.sub,"If you want to start as an independent taxi driver, we can offer non-binding advice.","Hvis du ønsker at opstarte som selvstændig taxivognmand, kan vi tilbyde uforpligtende rådgivning."
 about.hero.badge,Our Story,Vores historie
 about.hero.subtitle,"Strengthening the taxi industry, one driver at a time.","Styrker taxabranchen, én chauffør ad gangen."
 about.hero.title,About,Om
 about.hero.title_accent,Us.,os.
 about.intro.col1,"We are a professional taxi association that offers advice and the creation of cheap electricity contracts, cheaper insurance and better pension agreements for our members. We also work to bring taxi drivers together to strengthen the industry.","Vi er en professionel taxiforening, der tilbyder rådgivning og oprettelse af billige elaftaler, billigere forsikringer og bedre pensionsaftaler for vores medlemmer. Vi arbejder også for at samle taxachauffører for at styrke branchen."
-about.intro.col2,"We are a taxi association that specializes in helping taxi drivers achieve better agreements and savings on electricity and insurance, as well as bringing them together to strengthen their business.","Vi er en taxiforening, der specialiserer sig i at hjælpe taxachauffører med at opnå bedre aftaler og besparelser på el og forsikring, samt bringe dem sammen for at styrke deres virksomhed."
-about.terminal.desc,"Dear customers, Are you tired of having to pay a fortune for your taxi rides? Do you miss a better pension agreement and cheaper insurance as a taxi driver? Then read on! We are proud to present Taxiterminalen.dk - your new and improved solution for all your taxi needs.","Kære kunder, Er I trætte af at skulle betale en formue for jeres taxature? Savner du en bedre pensionsaftale og billigere forsikring som taxachauffør? Så læs videre! Vi er stolte af at præsentere Taxiterminalen.dk - din nye og forbedrede løsning til alle dine taxibehov."
-about.terminal.title,About the Taxi Terminal,Om Taxiterminalen
+about.intro.col2,"Through a time journey from horse-drawn carriages to zero-emotion vehicles, it has been necessary to develop innovatively and liberalize the Taxi industry.
+We must be careful that our ignorance and blind negotiations do not destroy a solid industry. It is precisely about maintaining the speed of our development within the industry. Just like our taxis are obliged to do on Danish roads..","Igennem en tidsrejse fra hestevogn til nul emotions køretøjer, har det været nødvendigt med innovativ udvikling og liberalisering af Taxibranchen. 
+Vi skal passe, vores uvidenhed og forhandlinger i blinde ikke få ødelagt en solid industri. Det handler netop om at overholde hastighed på vores udvikling inden for branchen. Netop ligesom vores taxier er forpligtiget til at gør på de danske veje."
+about.terminal.desc,"Our strategy is to unite the industry's truckers into one unified community. Through a strong common voice, we will ensure recognition from authorities and stakeholders, so that the taxi industry is respected as a sustainable and competitive industry that supports growth and mobility across the business community.","Vores strategi er at forene branchens vognmænd i ét samlet fællesskab. Gennem en stærk fælles stemme vil vi sikre anerkendelse fra myndigheder og interessenter, så taxibranchen respekteres som en bæredygtig og konkurrencedygtig industri, der understøtter vækst og mobilitet på tværs af erhvervslivet."
+about.terminal.title,Strategy,Strategi
+about.strategy.title,Strategy,Strategi
+about.strategy.desc,"Our strategy is to unite the industry's truckers into one unified community. Through a strong common voice, we will ensure recognition from authorities and stakeholders, so that the taxi industry is respected as a sustainable and competitive industry that supports growth and mobility across the business community.","Vores strategi er at forene branchens vognmænd i ét samlet fællesskab. Gennem en stærk fælles stemme vil vi sikre anerkendelse fra myndigheder og interessenter, så taxibranchen respekteres som en bæredygtig og konkurrencedygtig industri, der understøtter vækst og mobilitet på tværs af erhvervslivet."
+about.vision.title,Vision,Vision
+about.vision.desc,"We will create a fair future where the taxi industry is a respected, sustainable and indispensable driving force in Danish mobility and business life.","Vi vil skabe en retfærdig fremtid, hvor taxibranchen er en respekteret, bæredygtig og uundværlig drivkraft i dansk mobilitet og erhvervsliv."
+about.mission.title,Mission,Mission
+about.mission.desc,"Our mission is to unite individual taxi operators in a strong community, safeguard their interests towards authorities and partners, and secure the framework for a healthy and competitive business.","Vores mission er at samle de enkelte taxivognmænd i et stærkt fællesskab, varetage deres interesser over for myndigheder og samarbejdspartnere og sikre rammerne for en sund og konkurrencedygtig forretning."
 contact.form.email_label,Email,E-mail
 contact.form.email_placeholder,john@example.com,jens@eksempel.dk
 contact.form.message_label,Your Message,Din besked

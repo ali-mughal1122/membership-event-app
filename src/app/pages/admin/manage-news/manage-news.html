@@ -331,7 +331,7 @@
       <!-- Body Content Rendered -->
       <div
         class="prose prose-emerald max-w-none dark:prose-invert pt-4 border-t border-gray-100 dark:border-white/10 text-sm leading-relaxed"
-        [innerHTML]="currentArticle.content || '<p class=\'text-gray-400 italic\'>Article content body is empty. Switch back to Edit Mode to add content.</p>'">
+        [innerHTML]="sanitizePreview(currentArticle.content) || '<p class=\'text-gray-400 italic\'>Article content body is empty. Switch back to Edit Mode to add content.</p>'">
       </div>
     </div>
   }

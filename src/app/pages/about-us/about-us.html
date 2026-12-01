@@ -23,36 +23,75 @@
   </div>
 </div>
 
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-24">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-20 md:space-y-28">
 
-  <!-- Introduction Columns -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24">
-    <div>
-      <p class="text-xl text-gray-600 leading-relaxed font-medium">{{ 'about.intro.col2' | translate }}</p>
+  <!-- 1. Intro — text left, image right -->
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <div class="order-2 lg:order-1">
+      <p class="text-lg md:text-xl text-gray-600 leading-relaxed font-medium whitespace-pre-line">
+        {{ 'about.intro.col1' | translate }}
+      </p>
     </div>
-  </div>
+    <div class="order-1 lg:order-2 rounded-3xl overflow-hidden shadow-xl shadow-gray-200/60 border border-gray-100 relative group h-64 md:h-80">
+      <img
+        src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=2070&auto=format&fit=crop"
+        [alt]="'about.hero.title' | translate"
+        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+    </div>
+  </section>
 
-  <!-- Main Banner Image -->
-  <div
-    class="rounded-[2.5rem] overflow-hidden shadow-2xl shadow-gray-300/50 border border-gray-100 relative group h-64 md:h-96">
-    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=2070&auto=format&fit=crop"
-      alt="Taxi Door" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-    <div class="absolute inset-0 bg-gradient-to-t from-gray-900/60 to-transparent mix-blend-overlay"></div>
-  </div>
-
-  <!-- Content Section with Image -->
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-    <div
-      class="order-2 lg:order-1 rounded-[2.5rem] overflow-hidden shadow-2xl shadow-blue-900/10 border border-gray-100 relative group h-80">
+  <!-- 2. Strategy — image left, text right -->
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <div class="rounded-3xl overflow-hidden shadow-xl shadow-blue-900/10 border border-gray-100 relative group h-64 md:h-80">
       <img
         src="https://eaca825d26.clvaw-cdnwnd.com/22260f85734dc704a60e6edb7709cf5a/200000016-3c2f83c2fa/images-pexels-com-photos-5647593-pexels-photo-5647593-auto-compress-cs-tinysrgb-dpr-2-h-650-w-940.webp?ph=eaca825d26"
-        alt="Yellow Taxi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        [alt]="'about.strategy.title' | translate"
+        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
     </div>
+    <div>
+      <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-5 tracking-tight">
+        {{ 'about.strategy.title' | translate }}
+      </h2>
+      <p class="text-lg text-gray-600 leading-relaxed font-medium">
+        {{ 'about.strategy.desc' | translate }}
+      </p>
+    </div>
+  </section>
 
-    <div class="order-1 lg:order-2">
-      <h2 class="text-4xl font-black text-gray-900 mb-6 tracking-tight">{{ 'about.terminal.title' | translate }}</h2>
-      <p class="text-lg text-gray-600 leading-relaxed font-medium mb-6">{{ 'about.terminal.desc' | translate }}</p>
+  <!-- 3. Vision — text left, image right -->
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <div class="order-2 lg:order-1">
+      <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-5 tracking-tight">
+        {{ 'about.vision.title' | translate }}
+      </h2>
+      <p class="text-lg text-gray-600 leading-relaxed font-medium whitespace-pre-line">
+        {{ 'about.vision.desc' | translate }}
+      </p>
     </div>
-  </div>
+    <div class="order-1 lg:order-2 rounded-3xl overflow-hidden shadow-xl shadow-gray-200/60 border border-gray-100 relative group h-64 md:h-80">
+      <img
+        src="https://images.unsplash.com/photo-1517400508447-f8dd518b86db?q=80&w=2070&auto=format&fit=crop"
+        [alt]="'about.vision.title' | translate"
+        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+    </div>
+  </section>
+
+  <!-- 4. Mission — image left, text right -->
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <div class="rounded-3xl overflow-hidden shadow-xl shadow-emerald-900/10 border border-gray-100 relative group h-64 md:h-80">
+      <img
+        src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=2070&auto=format&fit=crop"
+        [alt]="'about.mission.title' | translate"
+        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+    </div>
+    <div>
+      <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-5 tracking-tight">
+        {{ 'about.mission.title' | translate }}
+      </h2>
+      <p class="text-lg text-gray-600 leading-relaxed font-medium">
+        {{ 'about.mission.desc' | translate }}
+      </p>
+    </div>
+  </section>
 
 </div>

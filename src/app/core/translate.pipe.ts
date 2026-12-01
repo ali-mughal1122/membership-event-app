@@ -10,8 +10,9 @@ export class TranslatePipe implements PipeTransform {
   private translationService = inject(TranslationService);
 
   transform(key: string, params?: Record<string, string | number>): string {
-    // Read the signal so zoneless change detection re-evaluates when currentLang changes
+    // Read signals so zoneless change detection re-evaluates on language or dictionary updates
     this.translationService.currentLang();
+    this.translationService.dictionaryVersion();
     return this.translationService.translate(key, params);
   }
 }

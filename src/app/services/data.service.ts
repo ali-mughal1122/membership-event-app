@@ -1,8 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpRequest } from '../core/http-request.service';
 import { AppEndpointsMapping } from '../core/endpoints';
 import { Observable, map } from 'rxjs';
 import { PaginationQuery, PaginatedResult, toQueryString } from '../core/pagination';
+import { NewsApiService } from './news-api.service';
 
 export interface EventRegistration {
   id?: string;
@@ -181,6 +182,7 @@ export interface AppUser {
   providedIn: 'root'
 })
 export class DataService {
+  private newsApi = inject(NewsApiService);
 
   constructor(private http: HttpRequest) { }
 
@@ -266,9 +268,42 @@ export class DataService {
   }
 
   getEvents(): Observable<Event[]> {
-    return this.http.get<Event[]>(AppEndpointsMapping.GetAllEvents).pipe(
-      map((events: any[]) => events.map((e: any) => this.mapEvent(e)))
+    return this.http.get<any>(AppEndpointsMapping.GetAllEvents).pipe(
+      map((events: any) => {
+        const list = Array.isArray(events) ? events : events?.data || [];
+        return list.map((e: any) => this.mapEvent(e));
+      }),
     );
+  }
+
+  getPublishedEventsPage(params: PaginationQuery = {}): Observable<PaginatedResult<Event>> {
+    return this.http
+      .get<any>(
+        `${AppEndpointsMapping.GetAllEvents}${toQueryString({
+          page: params.page ?? 1,
+          limit: params.limit ?? 20,
+          search: params.search,
+          status: params.status ?? 'Published',
+        })}`,
+      )
+      .pipe(
+        map((res: any) => {
+          if (Array.isArray(res)) {
+            const data = res.map((e: any) => this.mapEvent(e));
+            return {
+              data,
+              total: data.length,
+              page: 1,
+              limit: data.length,
+              totalPages: 1,
+            };
+          }
+          return {
+            ...res,
+            data: (res.data || []).map((e: any) => this.mapEvent(e)),
+          } as PaginatedResult<Event>;
+        }),
+      );
   }
 
   getAdminEvents(params: PaginationQuery = {}): Observable<PaginatedResult<Event>> {
@@ -559,13 +594,11 @@ export class DataService {
     category?: string;
     search?: string;
   }): Observable<PaginatedResult<NewsItem>> {
-    return this.http.get<PaginatedResult<NewsItem>>(
-      `${AppEndpointsMapping.GetPublishedNews}${toQueryString(params || {})}`
-    );
+    return this.newsApi.getPublishedNews(params);
   }
 
   getNewsBySlug(slug: string): Observable<NewsItem> {
-    return this.http.get<NewsItem>(`${AppEndpointsMapping.GetNewsBySlug}/${slug}`);
+    return this.newsApi.getNewsBySlug(slug);
   }
 
   getAdminNews(params?: {
@@ -575,22 +608,25 @@ export class DataService {
     search?: string;
     isPublished?: string | boolean;
   }): Observable<PaginatedResult<NewsItem>> {
-    return this.http.get<PaginatedResult<NewsItem>>(
-      `${AppEndpointsMapping.GetAdminNews}${toQueryString(params || {})}`
-    );
+    return this.newsApi.getAdminNews(params);
   }
 
   createNews(payload: CreateNewsPayload): Observable<NewsItem> {
-    return this.http.post<NewsItem>(AppEndpointsMapping.CreateNews, payload);
+    return this.newsApi.createNews(payload);
   }
 
   updateNews(id: string, payload: UpdateNewsPayload): Observable<NewsItem> {
-    return this.http.patch<NewsItem>(`${AppEndpointsMapping.UpdateNews}/${id}`, payload);
+    return this.newsApi.updateNews(id, payload);
   }
 
   deleteNews(id: string): Observable<{ success: boolean; message: string }> {
-    return this.http.delete<{ success: boolean; message: string }>(
-      `${AppEndpointsMapping.DeleteNews}/${id}`
+    return this.newsApi.deleteNews(id);
+  }
+
+  submitContact(payload: { name: string; email: string; message: string }): Observable<{ success: boolean; message: string }> {
+    return this.http.post<{ success: boolean; message: string }>(
+      AppEndpointsMapping.SubmitContact,
+      payload,
     );
   }
 }

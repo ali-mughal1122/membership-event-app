@@ -124,6 +124,7 @@ export class ModalComponent implements OnChanges, OnDestroy {
 
   private movedToBody = false;
   private scrollLocked = false;
+  private previouslyFocused: HTMLElement | null = null;
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['isOpen']) {
@@ -145,6 +146,23 @@ export class ModalComponent implements OnChanges, OnDestroy {
     }
   }
 
+  @HostListener('document:keydown', ['$event'])
+  onKeydown(event: KeyboardEvent) {
+    if (!this.isOpen || event.key !== 'Tab') return;
+    const focusable = this.getFocusableElements();
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = this.doc.activeElement as HTMLElement | null;
+    if (event.shiftKey && active === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   close() {
     if (this.isConfirming) return;
     this.closeEvent.emit();
@@ -158,17 +176,36 @@ export class ModalComponent implements OnChanges, OnDestroy {
   private syncPortal() {
     const host = this.el.nativeElement;
     if (this.isOpen) {
+      this.previouslyFocused =
+        this.doc.activeElement instanceof HTMLElement ? this.doc.activeElement : null;
       this.lockBody();
       if (!this.movedToBody) {
         this.renderer.appendChild(this.doc.body, host);
         this.movedToBody = true;
       }
+      queueMicrotask(() => this.focusInitial());
     } else {
-      if (this.doc.activeElement instanceof HTMLElement) {
+      this.unlockBody();
+      if (this.previouslyFocused) {
+        this.previouslyFocused.focus();
+        this.previouslyFocused = null;
+      } else if (this.doc.activeElement instanceof HTMLElement) {
         this.doc.activeElement.blur();
       }
-      this.unlockBody();
     }
+  }
+
+  private focusInitial() {
+    const focusable = this.getFocusableElements();
+    (focusable[0] || this.el.nativeElement.querySelector('[role="dialog"]'))?.focus?.();
+  }
+
+  private getFocusableElements(): HTMLElement[] {
+    const root = this.el.nativeElement as HTMLElement;
+    const nodes = root.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    );
+    return Array.from(nodes).filter((el) => !el.hasAttribute('disabled') && el.offsetParent !== null);
   }
 
   private lockBody() {

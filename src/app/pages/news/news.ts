@@ -18,6 +18,7 @@ export class NewsPage implements OnInit {
 
   newsList = signal<NewsItem[]>([]);
   isLoading = signal(true);
+  loadError = signal<string | null>(null);
   selectedCategory = signal<string>('all');
   searchQuery = '';
 
@@ -42,6 +43,7 @@ export class NewsPage implements OnInit {
 
   fetchNews() {
     this.isLoading.set(true);
+    this.loadError.set(null);
     this.dataService
       .getPublishedNews({
         page: this.page(),
@@ -59,6 +61,8 @@ export class NewsPage implements OnInit {
         },
         error: (err) => {
           console.error('Failed to load published news', err);
+          this.newsList.set([]);
+          this.loadError.set(err.error?.message || 'Failed to load news. Please try again.');
           this.isLoading.set(false);
         },
       });

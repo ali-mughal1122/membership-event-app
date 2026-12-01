@@ -7,6 +7,7 @@ import { PaginationComponent } from '../../../components/pagination/pagination';
 import { RichTextEditorComponent } from '../../../components/rich-text-editor/rich-text-editor.component';
 import { DataService, NewsItem, CreateNewsPayload } from '../../../services/data.service';
 import { ToastService } from '../../../services/toast.service';
+import { sanitizeHtml } from '../../../core/html-sanitize';
 
 @Component({
   selector: 'app-admin-news',
@@ -18,6 +19,10 @@ import { ToastService } from '../../../services/toast.service';
 export class AdminNews implements OnInit {
   private dataService = inject(DataService);
   private toastService = inject(ToastService);
+
+  sanitizePreview(html: string | null | undefined) {
+    return sanitizeHtml(html);
+  }
 
   news = signal<NewsItem[]>([]);
   isLoading = signal(false);

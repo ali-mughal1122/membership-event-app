@@ -73,7 +73,7 @@
       <!-- Body Content (HTML rendered) -->
       <div
         class="prose prose-lg max-w-none prose-emerald prose-headings:font-bold prose-headings:text-[#0F172A] prose-p:text-gray-700 prose-p:leading-relaxed prose-li:text-gray-700 pt-4 border-t border-gray-100"
-        [innerHTML]="article()?.content">
+        [innerHTML]="safeContent()">
       </div>
 
       <!-- Footer navigation -->

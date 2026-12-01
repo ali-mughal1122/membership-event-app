@@ -8,6 +8,7 @@ import { CategoriesEndpoints, CategoriesEndpointsMapping } from './categories.en
 import { SupportEndpoints, SupportEndpointsMapping } from './support.endpoints';
 import { SettingsEndpoints, SettingsEndpointsMapping } from './settings.endpoints';
 import { NewsEndpoints, NewsEndpointsMapping } from './news.endpoints';
+import { ContactEndpoints, ContactEndpointsMapping } from './contact.endpoints';
 
 export const AppEndpoints = [
   ...AuthEndpoints,
@@ -20,6 +21,7 @@ export const AppEndpoints = [
   ...SupportEndpoints,
   ...SettingsEndpoints,
   ...NewsEndpoints,
+  ...ContactEndpoints,
 ];
 
 export const AppEndpointsMapping = {
@@ -33,4 +35,5 @@ export const AppEndpointsMapping = {
   ...SupportEndpointsMapping,
   ...SettingsEndpointsMapping,
   ...NewsEndpointsMapping,
+  ...ContactEndpointsMapping,
 };

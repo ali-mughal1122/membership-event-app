@@ -8,6 +8,7 @@ import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
 import { ModalComponent } from '../../components/modal/modal';
 import { createApiState } from '../../core/api-state';
+import { SeoService } from '../../core/seo.service';
 import { map, Subscription } from 'rxjs';
 
 @Component({
@@ -23,6 +24,7 @@ export class Home implements OnInit, OnDestroy {
   router = inject(Router);
   route = inject(ActivatedRoute);
   toastService = inject(ToastService);
+  private seo = inject(SeoService);
 
   eventsState = createApiState<any[]>([]);
   pastEvents: any[] = [];
@@ -45,6 +47,10 @@ export class Home implements OnInit, OnDestroy {
   private querySub?: Subscription;
 
   ngOnInit() {
+    this.seo.setPage({
+      title: 'taxiterminalen',
+      description: 'Membership events, news, and benefits for taxi professionals.',
+    });
     this.fetchEvents();
     this.fetchReviews();
     this.fetchLatestNews();
@@ -66,7 +72,7 @@ export class Home implements OnInit, OnDestroy {
   fetchEvents() {
     this.eventsState.execute(
       this.dataService.getEvents().pipe(
-        map(events => {
+        map((events) => {
           const published = events.filter(e => e.status === 'Published');
           const today = new Date();
           today.setHours(0, 0, 0, 0);

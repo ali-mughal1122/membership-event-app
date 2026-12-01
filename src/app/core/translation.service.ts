@@ -1,7 +1,6 @@
 import { Injectable, signal, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, catchError, of, tap } from 'rxjs';
-import { EN_TRANSLATIONS, DA_TRANSLATIONS } from './i18n.data';
 
 export type SupportedLanguage = 'en' | 'da';
 
@@ -10,55 +9,63 @@ export type SupportedLanguage = 'en' | 'da';
 })
 export class TranslationService {
   private http = inject(HttpClient);
-  
-  private currentLangSignal = signal<SupportedLanguage>('en');
+
+  private currentLangSignal = signal<SupportedLanguage>('da');
   public currentLang = this.currentLangSignal.asReadonly();
-  
-  // Pre-load bundled dictionaries so switching is instantaneous and refresh NEVER breaks
+
+  /** Bumped when dictionaries change so zoneless templates re-render. */
+  private dictionaryVersionSignal = signal(0);
+  public dictionaryVersion = this.dictionaryVersionSignal.asReadonly();
+
   private translations: Record<SupportedLanguage, any> = {
-    en: EN_TRANSLATIONS,
-    da: DA_TRANSLATIONS
+    en: {},
+    da: {}
   };
 
-  public isLoaded = signal<boolean>(true);
+  public isLoaded = signal<boolean>(false);
 
   constructor() {
-    let initialLang: SupportedLanguage = 'en';
+    let initialLang: SupportedLanguage = 'da';
     if (typeof window !== 'undefined' && window.localStorage) {
       const saved = localStorage.getItem('app_lang') as SupportedLanguage;
       if (saved === 'en' || saved === 'da') {
         initialLang = saved;
       }
     }
-    // Instant synchronous activation: zero delay, no blank keys on refresh!
     this.currentLangSignal.set(initialLang);
+    this.syncDocumentLang(initialLang);
 
-    // Optional background check for dynamic external JSON updates
-    this.fetchJson(initialLang).subscribe();
+    this.fetchJson(initialLang).subscribe(() => this.isLoaded.set(true));
+    // Prefetch English so missing-key fallback works after first paint
+    if (initialLang !== 'en') {
+      this.fetchJson('en').subscribe();
+    }
   }
 
   public setLanguage(lang: SupportedLanguage): Observable<any> {
-    // 1. Immediately update active language state and localStorage (0ms latency)
     this.currentLangSignal.set(lang);
+    this.syncDocumentLang(lang);
     if (typeof window !== 'undefined' && window.localStorage) {
       localStorage.setItem('app_lang', lang);
     }
-
-    // 2. Fetch fresh JSON in the background to ensure any hot-updates are synced
     return this.fetchJson(lang);
+  }
+
+  private syncDocumentLang(lang: SupportedLanguage) {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = lang;
+    }
   }
 
   private fetchJson(lang: SupportedLanguage): Observable<any> {
     return this.http.get<any>(`/i18n/${lang}.json?v=${Date.now()}`).pipe(
       tap((data) => {
         if (data && typeof data === 'object') {
-          this.translations[lang] = { ...this.translations[lang], ...data };
+          this.translations[lang] = data;
+          this.dictionaryVersionSignal.update((v) => v + 1);
         }
       }),
-      catchError((err) => {
-        // Safe fallback - bundled translations are already active
-        return of(this.translations[lang]);
-      })
+      catchError(() => of(this.translations[lang]))
     );
   }
 
@@ -68,7 +75,6 @@ export class TranslationService {
     const lang = this.currentLangSignal();
     const activeDict = this.translations[lang] || this.translations['en'];
 
-    // 1. Try nested lookup: 'home.hero.title' -> dict.home.hero.title
     const parts = pathKey.split('.');
     let current: any = activeDict;
     let found = true;
@@ -82,7 +88,6 @@ export class TranslationService {
       }
     }
 
-    // 2. If not found in active language, fallback to English
     if (!found || typeof current !== 'string') {
       let fallbackCurrent: any = this.translations['en'];
       let fallbackFound = true;
@@ -100,12 +105,10 @@ export class TranslationService {
       }
     }
 
-    // 3. Fallback to direct key lookup or key name itself
-    let val = found && typeof current === 'string' 
-      ? current 
+    let val = found && typeof current === 'string'
+      ? current
       : (activeDict?.[pathKey] !== undefined ? activeDict[pathKey] : pathKey);
 
-    // 4. Interpolate parameters if any (e.g. {{name}})
     if (params && typeof val === 'string') {
       Object.keys(params).forEach(pKey => {
         val = val.replace(new RegExp(`{{${pKey}}}`, 'g'), String(params[pKey]));

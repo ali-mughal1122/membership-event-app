@@ -35,7 +35,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   let headers = req.headers;
 
   if (typeof window !== 'undefined') {
-    const token = localStorage.getItem('token') || localStorage.getItem('access_token');
+    const token = localStorage.getItem('access_token') || localStorage.getItem('token');
 
     // For absolute URLs or internal ones not marked as noToken, attach token
     // (If it's an external absolute URL we might not want to send the token, but assuming it's to our own backend here if we use absolute URLs directly)

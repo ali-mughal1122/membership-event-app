@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, noAuthGuard, publicNoAuthGuard, clientGuard } from './core/auth.guard';
+import { noAuthGuard, publicNoAuthGuard, clientGuard } from './core/auth.guard';
 import { adminGuard } from './core/admin.guard';
 
 export const routes: Routes = [
@@ -19,9 +19,6 @@ export const routes: Routes = [
       { path: 'events/:slug', loadComponent: () => import('./pages/event-details/event-details').then(m => m.EventDetails) },
       { path: 'about', loadComponent: () => import('./pages/about-us/about-us').then(m => m.AboutUs) },
       { path: 'contact', loadComponent: () => import('./pages/contact-us/contact-us').then(m => m.ContactUs) },
-      { path: 'news', loadComponent: () => import('./pages/news/news').then(m => m.NewsPage) },
-      { path: 'news/:slug', loadComponent: () => import('./pages/news-detail/news-detail').then(m => m.NewsDetailPage) },
-      { path: '404', loadComponent: () => import('./pages/not-found/not-found').then(m => m.NotFoundPage) },
       { path: 'news', loadComponent: () => import('./pages/news/news').then(m => m.NewsPage) },
       { path: 'news/:slug', loadComponent: () => import('./pages/news-detail/news-detail').then(m => m.NewsDetailPage) },
       { path: '404', loadComponent: () => import('./pages/not-found/not-found').then(m => m.NotFoundPage) },

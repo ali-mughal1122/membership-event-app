@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../services/toast.service';
+import { sanitizeReturnUrl } from '../../core/safe-return-url';
 
 @Component({
   selector: 'app-login',
@@ -123,7 +124,10 @@ export class Login {
           if (this.authService.getUserType() === 'ADMIN') {
             this.router.navigate(['/admin/dashboard']);
           } else {
-            const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/events';
+            const returnUrl = sanitizeReturnUrl(
+              this.route.snapshot.queryParams['returnUrl'],
+              '/events',
+            );
             this.router.navigateByUrl(returnUrl);
           }
         },

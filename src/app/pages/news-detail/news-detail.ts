@@ -1,8 +1,11 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { TranslatePipe } from '../../core/translate.pipe';
+import { sanitizeHtml } from '../../core/html-sanitize';
+import { SeoService } from '../../core/seo.service';
 import { DataService, NewsItem } from '../../services/data.service';
+import { ToastService } from '../../services/toast.service';
 
 @Component({
   selector: 'app-news-detail',
@@ -14,10 +17,13 @@ import { DataService, NewsItem } from '../../services/data.service';
 export class NewsDetailPage implements OnInit {
   private route = inject(ActivatedRoute);
   private dataService = inject(DataService);
+  private toastService = inject(ToastService);
+  private seo = inject(SeoService);
 
   article = signal<NewsItem | null>(null);
   isLoading = signal(true);
   error = signal<string | null>(null);
+  safeContent = computed(() => sanitizeHtml(this.article()?.content));
 
   ngOnInit() {
     this.route.paramMap.subscribe((params) => {
@@ -35,6 +41,12 @@ export class NewsDetailPage implements OnInit {
       next: (item) => {
         this.article.set(item);
         this.isLoading.set(false);
+        this.seo.setPage({
+          title: item.title || 'News',
+          description: item.summary || undefined,
+          image: item.coverImage || null,
+          url: typeof window !== 'undefined' ? window.location.href : undefined,
+        });
       },
       error: (err) => {
         console.error('Failed to load article', err);
@@ -53,7 +65,7 @@ export class NewsDetailPage implements OnInit {
       }).catch(() => {});
     } else {
       navigator.clipboard.writeText(window.location.href);
-      alert('Link copied to clipboard!');
+      this.toastService.success('Link copied to clipboard!');
     }
   }
 }
