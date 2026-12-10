@@ -1,5 +1,7 @@
-import { Component, OnInit, inject, signal, Input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of } from 'rxjs';
 import { DataService, PublicWhatsAppSettings } from '../../services/data.service';
 import { TranslatePipe } from '../../core/translate.pipe';
 
@@ -10,26 +12,15 @@ import { TranslatePipe } from '../../core/translate.pipe';
   templateUrl: './whatsapp-floating-button.component.html',
   styleUrl: './whatsapp-floating-button.component.scss'
 })
-export class WhatsappFloatingButtonComponent implements OnInit {
+export class WhatsappFloatingButtonComponent {
   private dataService = inject(DataService);
-  
-  @Input() hasScrollToTop: boolean = false;
 
-  config = signal<PublicWhatsAppSettings | null>(null);
+  readonly hasScrollToTop = input(false);
 
-  ngOnInit(): void {
-    this.loadSettings();
-  }
-
-  loadSettings(): void {
-    this.dataService.getPublicWhatsAppSettings().subscribe({
-      next: (res) => {
-        this.config.set(res);
-      },
-      error: () => {
-        this.config.set(null);
-      }
-    });
-  }
+  readonly config = toSignal(
+    this.dataService.getPublicWhatsAppSettings().pipe(
+      catchError(() => of(null as PublicWhatsAppSettings | null)),
+    ),
+    { initialValue: null as PublicWhatsAppSettings | null },
+  );
 }
-
