@@ -1,7 +1,7 @@
 @if (config() && config()?.isEnabled && config()?.whatsappUrl) {
   <aside
     class="fixed right-6 sm:right-8 z-40 flex items-center group print:hidden transition-all duration-300 ease-in-out"
-    [ngClass]="hasScrollToTop ? 'bottom-24' : 'bottom-8'"
+    [ngClass]="hasScrollToTop() ? 'bottom-24' : 'bottom-8'"
     aria-label="WhatsApp Contact">
     
     <!-- Tooltip badge on hover -->

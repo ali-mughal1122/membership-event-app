@@ -11,11 +11,12 @@ describe('WhatsappFloatingButtonComponent', () => {
 
   beforeEach(async () => {
     mockDataService = {
-      getPublicWhatsAppSettings: () => of({
-        isEnabled: true,
-        whatsappUrl: 'https://wa.me/4577336512',
-        formattedNumber: '+45 77 33 65 12',
-      }),
+      getPublicWhatsAppSettings: () =>
+        of({
+          isEnabled: true,
+          whatsappUrl: 'https://wa.me/4577336512',
+          formattedNumber: '+45 77 33 65 12',
+        }),
     };
 
     await TestBed.configureTestingModule({
@@ -28,7 +29,9 @@ describe('WhatsappFloatingButtonComponent', () => {
 
     fixture = TestBed.createComponent(WhatsappFloatingButtonComponent);
     component = fixture.componentInstance;
+    fixture.detectChanges();
     await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {
@@ -43,7 +46,7 @@ describe('WhatsappFloatingButtonComponent', () => {
   });
 
   it('should position at bottom-8 when hasScrollToTop is false', () => {
-    component.hasScrollToTop = false;
+    fixture.componentRef.setInput('hasScrollToTop', false);
     fixture.detectChanges();
     const aside = fixture.nativeElement.querySelector('aside');
     expect(aside?.classList.contains('bottom-8')).toBe(true);
@@ -51,7 +54,7 @@ describe('WhatsappFloatingButtonComponent', () => {
   });
 
   it('should position at bottom-24 when hasScrollToTop is true', () => {
-    component.hasScrollToTop = true;
+    fixture.componentRef.setInput('hasScrollToTop', true);
     fixture.detectChanges();
     const aside = fixture.nativeElement.querySelector('aside');
     expect(aside?.classList.contains('bottom-24')).toBe(true);
