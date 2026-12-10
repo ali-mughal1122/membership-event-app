@@ -1,8 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpRequest } from '../core/http-request.service';
 import { AppEndpointsMapping } from '../core/endpoints';
 import { Observable, map } from 'rxjs';
 import { PaginationQuery, PaginatedResult, toQueryString } from '../core/pagination';
+import { NewsApiService } from './news-api.service';
 
 export interface EventRegistration {
   id?: string;
@@ -131,6 +132,33 @@ export interface UpdateWhatsAppSettingsPayload {
   isEnabled: boolean;
 }
 
+export interface NewsItem {
+  id: string;
+  title: string;
+  slug: string;
+  category: string;
+  summary: string;
+  content: string;
+  coverImage?: string | null;
+  isPublished: boolean;
+  publishedAt?: string | null;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+export interface CreateNewsPayload {
+  title: string;
+  slug?: string;
+  category?: string;
+  summary: string;
+  content: string;
+  coverImage?: string;
+  isPublished?: boolean;
+  publishedAt?: string | Date | null;
+}
+
+export interface UpdateNewsPayload extends Partial<CreateNewsPayload> {}
+
 export interface PendingMember {
   id?: string;
   name: string;
@@ -154,6 +182,7 @@ export interface AppUser {
   providedIn: 'root'
 })
 export class DataService {
+  private newsApi = inject(NewsApiService);
 
   constructor(private http: HttpRequest) { }
 
@@ -239,9 +268,42 @@ export class DataService {
   }
 
   getEvents(): Observable<Event[]> {
-    return this.http.get<Event[]>(AppEndpointsMapping.GetAllEvents).pipe(
-      map((events: any[]) => events.map((e: any) => this.mapEvent(e)))
+    return this.http.get<any>(AppEndpointsMapping.GetAllEvents).pipe(
+      map((events: any) => {
+        const list = Array.isArray(events) ? events : events?.data || [];
+        return list.map((e: any) => this.mapEvent(e));
+      }),
     );
+  }
+
+  getPublishedEventsPage(params: PaginationQuery = {}): Observable<PaginatedResult<Event>> {
+    return this.http
+      .get<any>(
+        `${AppEndpointsMapping.GetAllEvents}${toQueryString({
+          page: params.page ?? 1,
+          limit: params.limit ?? 20,
+          search: params.search,
+          status: params.status ?? 'Published',
+        })}`,
+      )
+      .pipe(
+        map((res: any) => {
+          if (Array.isArray(res)) {
+            const data = res.map((e: any) => this.mapEvent(e));
+            return {
+              data,
+              total: data.length,
+              page: 1,
+              limit: data.length,
+              totalPages: 1,
+            };
+          }
+          return {
+            ...res,
+            data: (res.data || []).map((e: any) => this.mapEvent(e)),
+          } as PaginatedResult<Event>;
+        }),
+      );
   }
 
   getAdminEvents(params: PaginationQuery = {}): Observable<PaginatedResult<Event>> {
@@ -523,5 +585,48 @@ export class DataService {
 
   updateWhatsAppSettings(payload: UpdateWhatsAppSettingsPayload): Observable<AdminWhatsAppSettings> {
     return this.http.put<AdminWhatsAppSettings>(AppEndpointsMapping.UpdateWhatsAppSettings, payload);
+  }
+
+  // --- News Endpoints ---
+  getPublishedNews(params?: {
+    page?: number | string;
+    limit?: number | string;
+    category?: string;
+    search?: string;
+  }): Observable<PaginatedResult<NewsItem>> {
+    return this.newsApi.getPublishedNews(params);
+  }
+
+  getNewsBySlug(slug: string): Observable<NewsItem> {
+    return this.newsApi.getNewsBySlug(slug);
+  }
+
+  getAdminNews(params?: {
+    page?: number | string;
+    limit?: number | string;
+    category?: string;
+    search?: string;
+    isPublished?: string | boolean;
+  }): Observable<PaginatedResult<NewsItem>> {
+    return this.newsApi.getAdminNews(params);
+  }
+
+  createNews(payload: CreateNewsPayload): Observable<NewsItem> {
+    return this.newsApi.createNews(payload);
+  }
+
+  updateNews(id: string, payload: UpdateNewsPayload): Observable<NewsItem> {
+    return this.newsApi.updateNews(id, payload);
+  }
+
+  deleteNews(id: string): Observable<{ success: boolean; message: string }> {
+    return this.newsApi.deleteNews(id);
+  }
+
+  submitContact(payload: { name: string; email: string; message: string }): Observable<{ success: boolean; message: string }> {
+    return this.http.post<{ success: boolean; message: string }>(
+      AppEndpointsMapping.SubmitContact,
+      payload,
+    );
   }
 }

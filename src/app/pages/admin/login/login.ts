@@ -14,8 +14,8 @@ import { AuthService } from '../../../services/auth.service';
 })
 export class AdminLogin {
 
-  email = 'admin@gmail.com';
-  password = '123123123';
+  email = '';
+  password = '';
   showPassword = signal(false);
   isLoading = signal(false);
   authService = inject(AuthService);
@@ -29,6 +29,10 @@ export class AdminLogin {
         this.isLoading.set(false);
         if (res.access_token) {
           this.authService.setToken(res.access_token);
+          if (this.authService.getUserType() !== 'ADMIN') {
+            this.authService.logout();
+            return;
+          }
           this.router.navigate(['/admin/dashboard']);
         }
       },

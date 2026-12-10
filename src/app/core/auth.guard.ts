@@ -5,28 +5,32 @@ import { AuthService } from '../services/auth.service';
 export const authGuard: CanActivateFn = (route, state) => {
   const authService = inject(AuthService);
   const router = inject(Router);
-  
+
   if (authService.isLoggedIn()) {
     return true;
   }
-  
-  return router.createUrlTree(['/login']);
+
+  return router.createUrlTree(['/login'], {
+    queryParams: { returnUrl: state.url },
+  });
 };
 
 export const clientGuard: CanActivateFn = (route, state) => {
   const authService = inject(AuthService);
   const router = inject(Router);
-  
+
   if (authService.isLoggedIn() && authService.getUserType() === 'USER') {
     return true;
   }
-  
+
   // If admin tries to access client area, redirect to admin dashboard
   if (authService.isLoggedIn() && authService.getUserType() === 'ADMIN') {
     return router.createUrlTree(['/admin/dashboard']);
   }
-  
-  return router.createUrlTree(['/login']);
+
+  return router.createUrlTree(['/login'], {
+    queryParams: { returnUrl: state.url },
+  });
 };
 
 export const noAuthGuard: CanActivateFn = (route, state) => {

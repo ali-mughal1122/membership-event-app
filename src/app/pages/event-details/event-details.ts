@@ -5,7 +5,8 @@ import { CommonModule } from '@angular/common';
 import { DataService, Event } from '../../services/data.service';
 import { AuthService } from '../../services/auth.service';
 import { createApiState } from '../../core/api-state';
-import { map, Subscription } from 'rxjs';
+import { SeoService } from '../../core/seo.service';
+import { map, Subscription, tap } from 'rxjs';
 import { ToastService } from '../../services/toast.service';
 import { ModalComponent } from '../../components/modal/modal';
 
@@ -25,6 +26,7 @@ export class EventDetails implements OnInit, OnDestroy {
   router = inject(Router);
   route = inject(ActivatedRoute);
   toastService = inject(ToastService);
+  private seo = inject(SeoService);
 
   isRegistering = signal(false);
   isSuccessModalOpen = signal(false);
@@ -41,6 +43,7 @@ export class EventDetails implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.routeSub?.unsubscribe();
+    this.eventState.cancel();
   }
 
   fetchEvent() {
@@ -56,7 +59,15 @@ export class EventDetails implements OnInit, OnDestroy {
               this.isPastEvent.set(eventDate < today);
             }
             return event;
-          })
+          }),
+          tap(event => {
+            this.seo.setPage({
+              title: event.title || 'Event',
+              description: event.description || undefined,
+              image: event.banner || null,
+              url: typeof window !== 'undefined' ? window.location.href : undefined,
+            });
+          }),
         )
       );
     }

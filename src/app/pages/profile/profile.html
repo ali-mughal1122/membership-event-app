@@ -66,6 +66,20 @@
                   {{ membership.displayStatus }}
                 </span>
               </div>
+
+              @if (membership.displayStatus === 'PENDING') {
+                <p class="text-sm text-amber-700 bg-amber-50 border border-amber-100 rounded-xl px-3 py-2">
+                  Your subscription is pending activation. An administrator will confirm it after payment is verified. Online payment is not connected yet.
+                </p>
+              } @else if (membership.displayStatus === 'PAYMENT_FAILED') {
+                <p class="text-sm text-red-700 bg-red-50 border border-red-100 rounded-xl px-3 py-2">
+                  Payment could not be completed. Contact support or renew from membership plans once payment is available.
+                </p>
+              } @else if (membership.displayStatus === 'ACTIVE') {
+                <p class="text-sm text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-xl px-3 py-2">
+                  Your membership is active. Event registration and member benefits are unlocked.
+                </p>
+              }
               
               <div class="space-y-1">
                 @if (membership.plan) {
