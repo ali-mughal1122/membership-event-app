@@ -4,32 +4,36 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="relative flex items-center h-20">
         <a routerLink="/" class="flex items-center gap-2.5 shrink-0 z-10" aria-label="taxiterminalen home">
-          <img src="/taxiterminalen-logos/logo-icon.svg" alt="" class="w-10 h-10">
+          <img src="/taxiterminalen-logos-new/taxiterminal-app-icon.svg" alt=""
+            class="w-10 h-10 rounded-xl shadow-sm">
           <span class="text-xl font-black tracking-tight text-gray-900">taxiterminalen</span>
         </a>
 
         <!-- Desktop Nav -->
-        <nav class="hidden lg:flex items-center gap-6 xl:gap-8 h-20 absolute left-1/2 -translate-x-1/2">
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-6 h-20 absolute left-1/2 -translate-x-1/2">
           <a routerLink="/" routerLinkActive="!text-blue-600 !font-bold !border-blue-600"
             [routerLinkActiveOptions]="{exact: true}"
-            class="inline-flex items-center pb-0.5 text-gray-500 hover:text-blue-600 transition-colors font-semibold whitespace-nowrap border-b-2 border-transparent hover:border-blue-600">{{
+            class="inline-flex items-center pb-0.5 text-gray-500 hover:text-blue-600 transition-colors font-semibold whitespace-nowrap border-b-2 border-transparent hover:border-blue-600 text-sm xl:text-base">{{
             'nav.home' | translate }}</a>
 
           <a routerLink="/events" routerLinkActive="!text-blue-600 !font-bold !border-blue-600"
-            class="inline-flex items-center pb-0.5 text-gray-500 hover:text-blue-600 transition-colors font-semibold whitespace-nowrap border-b-2 border-transparent hover:border-blue-600">{{
+            class="inline-flex items-center pb-0.5 text-gray-500 hover:text-blue-600 transition-colors font-semibold whitespace-nowrap border-b-2 border-transparent hover:border-blue-600 text-sm xl:text-base">{{
             'nav.events' | translate }}</a>
+          <a routerLink="/news" routerLinkActive="!text-blue-600 !font-bold !border-blue-600"
+            class="inline-flex items-center pb-0.5 text-gray-500 hover:text-blue-600 transition-colors font-semibold whitespace-nowrap border-b-2 border-transparent hover:border-blue-600 text-sm xl:text-base">{{
+            'nav.news' | translate }}</a>
           <a routerLink="/memberships" routerLinkActive="!text-blue-600 !font-bold !border-blue-600"
-            class="inline-flex items-center pb-0.5 text-gray-500 hover:text-blue-600 transition-colors font-semibold whitespace-nowrap border-b-2 border-transparent hover:border-blue-600">{{
+            class="inline-flex items-center pb-0.5 text-gray-500 hover:text-blue-600 transition-colors font-semibold whitespace-nowrap border-b-2 border-transparent hover:border-blue-600 text-sm xl:text-base">{{
             'nav.memberships' | translate }}</a>
           <a routerLink="/contact" routerLinkActive="!text-blue-600 !font-bold !border-blue-600"
-            class="inline-flex items-center pb-0.5 text-gray-500 hover:text-blue-600 transition-colors font-semibold whitespace-nowrap border-b-2 border-transparent hover:border-blue-600">{{
+            class="inline-flex items-center pb-0.5 text-gray-500 hover:text-blue-600 transition-colors font-semibold whitespace-nowrap border-b-2 border-transparent hover:border-blue-600 text-sm xl:text-base">{{
             'nav.contact_us' | translate }}</a>
           <a routerLink="/about" routerLinkActive="!text-blue-600 !font-bold !border-blue-600"
-            class="inline-flex items-center pb-0.5 text-gray-500 hover:text-blue-600 transition-colors font-semibold whitespace-nowrap border-b-2 border-transparent hover:border-blue-600">{{
+            class="inline-flex items-center pb-0.5 text-gray-500 hover:text-blue-600 transition-colors font-semibold whitespace-nowrap border-b-2 border-transparent hover:border-blue-600 text-sm xl:text-base">{{
             'nav.about_us' | translate }}</a>
           @if (authService.getUserType() === 'ADMIN') {
           <a routerLink="/admin" routerLinkActive="!text-blue-600 !font-bold !border-blue-600"
-            class="inline-flex items-center pb-0.5 text-gray-500 hover:text-blue-600 transition-colors font-semibold whitespace-nowrap border-b-2 border-transparent hover:border-blue-600">{{
+            class="inline-flex items-center pb-0.5 text-gray-500 hover:text-blue-600 transition-colors font-semibold whitespace-nowrap border-b-2 border-transparent hover:border-blue-600 text-sm xl:text-base">{{
             'nav.admin_panel' | translate }}</a>
           }
         </nav>
@@ -108,6 +112,10 @@
           (click)="isMobileMenuOpen.set(false)"
           class="block px-4 py-3 text-base font-semibold text-gray-700 hover:text-blue-600 hover:bg-blue-50/60 rounded-xl transition-all">{{
           'nav.events' | translate }}</a>
+        <a routerLink="/news" routerLinkActive="!bg-blue-600 !text-white !font-bold shadow-md shadow-blue-500/25"
+          (click)="isMobileMenuOpen.set(false)"
+          class="block px-4 py-3 text-base font-semibold text-gray-700 hover:text-blue-600 hover:bg-blue-50/60 rounded-xl transition-all">{{
+          'nav.news' | translate }}</a>
         <a routerLink="/memberships" routerLinkActive="!bg-blue-600 !text-white !font-bold shadow-md shadow-blue-500/25"
           (click)="isMobileMenuOpen.set(false)"
           class="block px-4 py-3 text-base font-semibold text-gray-700 hover:text-blue-600 hover:bg-blue-50/60 rounded-xl transition-all">{{
@@ -166,9 +174,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8 mb-16">
         <div class="md:col-span-5 lg:col-span-4">
-          <div class="flex items-center gap-2 mb-6">
-            <img src="/taxiterminalen-logos/logo-icon.svg" alt="" class="w-10 h-10">
-            <h3 class="text-2xl font-black tracking-tight text-white">taxiterminalen</h3>
+          <div class="inline-flex items-center gap-2.5 mb-6 rounded-full bg-white pl-1.5 pr-5 py-1.5 shadow-lg">
+            <img src="/taxiterminalen-logos-new/taxiterminal-app-icon.svg" alt=""
+              class="w-10 h-10 rounded-full">
+            <span class="text-lg font-black tracking-tight text-gray-900">taxiterminalen</span>
           </div>
           <p class="text-gray-400 leading-relaxed mb-8 max-w-sm">
             {{ 'footer.desc' | translate }}
@@ -201,6 +210,10 @@
             <li><a routerLink="/events" class="hover:text-blue-400 transition-colors flex items-center gap-2"><span
                   class="w-1.5 h-1.5 rounded-full bg-blue-500/0 hover:bg-blue-500 transition-colors"></span>{{
                 'nav.events' | translate }}</a>
+            </li>
+            <li><a routerLink="/news" class="hover:text-blue-400 transition-colors flex items-center gap-2"><span
+                  class="w-1.5 h-1.5 rounded-full bg-blue-500/0 hover:bg-blue-500 transition-colors"></span>{{
+                'nav.news' | translate }}</a>
             </li>
             <li><a routerLink="/memberships" class="hover:text-blue-400 transition-colors flex items-center gap-2"><span
                   class="w-1.5 h-1.5 rounded-full bg-blue-500/0 hover:bg-blue-500 transition-colors"></span>{{

@@ -65,7 +65,35 @@ export class AdminLayout implements OnInit, OnDestroy {
         }
       });
       this.refreshUnread();
-      this.unreadTimer = setInterval(() => this.refreshUnread(), 20000);
+      this.startUnreadPolling();
+      if (typeof document !== 'undefined') {
+        document.addEventListener('visibilitychange', this.onVisibilityChange);
+      }
+    }
+  }
+
+  private onVisibilityChange = () => {
+    if (typeof document === 'undefined') return;
+    if (document.hidden) {
+      this.stopUnreadPolling();
+    } else {
+      this.refreshUnread();
+      this.startUnreadPolling();
+    }
+  };
+
+  private startUnreadPolling() {
+    this.stopUnreadPolling();
+    this.unreadTimer = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      this.refreshUnread();
+    }, 45000);
+  }
+
+  private stopUnreadPolling() {
+    if (this.unreadTimer) {
+      clearInterval(this.unreadTimer);
+      this.unreadTimer = null;
     }
   }
 
@@ -137,8 +165,9 @@ export class AdminLayout implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.routerSub?.unsubscribe();
-    if (this.unreadTimer) clearInterval(this.unreadTimer);
-    if (typeof window !== 'undefined') {
+    this.stopUnreadPolling();
+    if (typeof document !== 'undefined') {
+      document.removeEventListener('visibilitychange', this.onVisibilityChange);
       document.documentElement.classList.remove('dark');
     }
   }

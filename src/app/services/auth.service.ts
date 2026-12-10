@@ -2,10 +2,20 @@ import { Injectable, signal } from '@angular/core';
 import { HttpRequest } from '../core/http-request.service';
 import { AuthEndpointsMapping } from '../core/endpoints/auth.endpoints';
 
+type JwtPayload = {
+  sub?: string;
+  email?: string;
+  type?: string;
+  exp?: number;
+};
+
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
+  private static readonly TOKEN_KEY = 'access_token';
+  private static readonly LEGACY_TOKEN_KEY = 'token';
+
   /** Reactive profile image for the currently logged-in user (zoneless-safe). */
   readonly profileImage = signal(this.resolveProfileImage());
 
@@ -36,13 +46,13 @@ export class AuthService {
   }
 
   isLoggedIn(): boolean {
-    return !!this.getToken();
+    return !!this.getValidToken();
   }
 
   setToken(token: string) {
     if (typeof window !== 'undefined') {
-      localStorage.setItem('token', token);
-      localStorage.setItem('access_token', token);
+      localStorage.setItem(AuthService.TOKEN_KEY, token);
+      localStorage.removeItem(AuthService.LEGACY_TOKEN_KEY);
       // Drop the legacy shared key so a previous account's photo is never reused.
       localStorage.removeItem('profileImage');
       this.profileImage.set(this.resolveProfileImage());
@@ -51,49 +61,27 @@ export class AuthService {
 
   logout() {
     if (typeof window !== 'undefined') {
-      localStorage.removeItem('token');
-      localStorage.removeItem('access_token');
+      localStorage.removeItem(AuthService.TOKEN_KEY);
+      localStorage.removeItem(AuthService.LEGACY_TOKEN_KEY);
       localStorage.removeItem('profileImage');
       this.profileImage.set(this.defaultAvatar('User'));
     }
   }
 
   getToken(): string | null {
-    if (typeof window === 'undefined') return null;
-    return localStorage.getItem('token') || localStorage.getItem('access_token');
+    return this.getValidToken();
   }
 
   getUserId(): string | null {
-    const token = this.getToken();
-    if (!token) return null;
-    try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      return payload.sub;
-    } catch (e) {
-      return null;
-    }
+    return this.getPayload()?.sub ?? null;
   }
 
   getUserEmail(): string | null {
-    const token = this.getToken();
-    if (!token) return null;
-    try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      return payload.email;
-    } catch (e) {
-      return null;
-    }
+    return this.getPayload()?.email ?? null;
   }
 
   getUserType(): string | null {
-    const token = this.getToken();
-    if (!token) return null;
-    try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      return payload.type;
-    } catch (e) {
-      return null;
-    }
+    return this.getPayload()?.type ?? null;
   }
 
   getProfileImage(): string {
@@ -131,6 +119,45 @@ export class AuthService {
 
   updateProfile(data: any) {
     return this.http.post<any>(AuthEndpointsMapping.UpdateProfile, data);
+  }
+
+  /** Decode JWT payload without verifying signature (client-side session helper). */
+  decodePayload(token: string | null | undefined): JwtPayload | null {
+    if (!token) return null;
+    try {
+      const parts = token.split('.');
+      if (parts.length < 2) return null;
+      const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+      const json = typeof atob === 'function' ? atob(base64) : '';
+      if (!json) return null;
+      return JSON.parse(json) as JwtPayload;
+    } catch {
+      return null;
+    }
+  }
+
+  isTokenExpired(token: string | null | undefined): boolean {
+    const payload = this.decodePayload(token);
+    if (!payload?.exp) return true;
+    const nowSeconds = Math.floor(Date.now() / 1000);
+    return payload.exp <= nowSeconds;
+  }
+
+  private getValidToken(): string | null {
+    if (typeof window === 'undefined') return null;
+    const token =
+      localStorage.getItem(AuthService.TOKEN_KEY) ||
+      localStorage.getItem(AuthService.LEGACY_TOKEN_KEY);
+    if (!token) return null;
+    if (this.isTokenExpired(token)) {
+      this.logout();
+      return null;
+    }
+    return token;
+  }
+
+  private getPayload(): JwtPayload | null {
+    return this.decodePayload(this.getValidToken());
   }
 
   private profileImageKey(userId: string) {

@@ -65,7 +65,9 @@ export class Memberships implements OnInit {
       next: () => {
         this.isSubmitting.set(false);
         this.isSubscribeModalOpen.set(false);
-        this.toastService.success('Successfully subscribed!');
+        this.toastService.success(
+          'Subscription recorded. Your membership is active. Online payment integration is not connected yet — admins manage billing status manually.',
+        );
         this.router.navigate(['/events']);
       },
       error: (err) => {

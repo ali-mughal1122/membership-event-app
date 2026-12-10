@@ -1,60 +1,22 @@
-# MembershipEventApp
-frontend push check
+# taxiterminalen (Frontend)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.18.
+Angular 21 membership & events SPA for taxiterminalen.
 
-## Development server
+## Scripts
 
-To start a local development server, run:
+- `npm start` — local dev server (`http://localhost:4200`)
+- `npm run build:prod` — production build
+- `npm run build:stage` — staging build (HTTPS API)
+- `npm test` — Vitest unit tests
 
-```bash
-ng serve
-```
-check
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Environments
 
-## Code scaffolding
+- `src/environments/environment.ts` — local API
+- `src/environments/environment.stage.ts` — staging
+- `src/environments/environment.prod.ts` — production
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Notes
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Auth uses Bearer JWT in `localStorage` (`access_token`) with client-side `exp` checks.
+- Public contact form posts to `POST /api/contact`.
+- i18n JSON lives in `public/i18n/{da,en}.json`.
