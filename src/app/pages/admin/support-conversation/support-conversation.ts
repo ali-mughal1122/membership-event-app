@@ -11,7 +11,7 @@ import { ModalComponent } from '../../../components/modal/modal';
 @Component({
   selector: 'app-admin-support-conversation',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, SupportThreadComponent, ModalComponent, TranslatePipe],
+  imports: [CommonModule, FormsModule, RouterLink, SupportThreadComponent, ModalComponent],
   templateUrl: './support-conversation.html',
   styleUrl: './support-conversation.scss'
 })

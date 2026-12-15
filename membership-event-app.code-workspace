@@ -4,7 +4,7 @@
 			"path": "."
 		},
 		{
-			"path": "../../nestjs/membership-event-app-api"
+			"path": "../../nest/membership-event-app-api"
 		}
 	],
 	"settings": {}
