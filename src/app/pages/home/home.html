@@ -31,16 +31,15 @@
           <div
             class="absolute inset-0 border-2 border-emerald-500/30 rounded-full border-dashed animate-[spin_20s_linear_infinite]">
           </div>
-          <!-- White pad + higher-res app icon (345px) downscaled → sharper than 195px symbol -->
           <div
-            class="relative z-10 w-52 h-52 rounded-full  p-2 shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-500 ease-out">
+            class="relative z-10 w-52 h-52 rounded-full bg-white p-6 shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-500 ease-out flex items-center justify-center">
             <img src="/taxiterminalen-logos-new/taxiterminal-app-icon.png"
-              alt="taxiterminalen"
-              width="345"
-              height="340"
+              alt="Taxiterminalen"
+              width="275"
+              height="275"
               decoding="sync"
               fetchpriority="high"
-              class="w-full h-full rounded-full object-cover scale-[1.22] [image-rendering:auto]">
+              class="w-full h-full object-contain">
           </div>
         </div>
       </div>
@@ -69,12 +68,21 @@
     <!-- Features -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pt-24">
       <div class="group p-6 rounded-2xl transition-all duration-300 hover:bg-gray-50/80 hover:-translate-y-1">
+        <a href="https://www.erstatning.nu" target="_blank" rel="noopener noreferrer"
+          class="inline-block mb-5" aria-label="erstatning.nu">
+          <img src="/partners/erstatning-nu.png" alt="erstatning.nu – Personskadeadvokater"
+            class="h-10 w-auto object-contain object-left">
+        </a>
         <h3
           class="text-2xl font-black text-gray-900 mb-4 group-hover:text-emerald-600 transition-colors tracking-tight">
           {{ 'home.features.feature1_title' | translate }}</h3>
-        <p class="text-gray-500 font-medium leading-relaxed">
+        <p class="text-gray-500 font-medium leading-relaxed mb-4">
           {{ 'home.features.feature1_desc' | translate }}
         </p>
+        <a href="https://www.erstatning.nu" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center text-emerald-600 font-bold hover:text-emerald-700 transition-colors">
+          www.erstatning.nu
+        </a>
       </div>
       <div class="group p-6 rounded-2xl transition-all duration-300 hover:bg-gray-50/80 hover:-translate-y-1">
         <h3
