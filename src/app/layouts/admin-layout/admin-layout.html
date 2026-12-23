@@ -11,11 +11,18 @@
     [ngClass]="[isSidebarOpen() ? 'translate-x-0' : '-translate-x-full md:translate-x-0', isDesktopSidebarCollapsed() ? 'w-20' : 'w-64']">
     <div class="p-6 flex items-center justify-between h-20 border-b border-gray-50 dark:border-white/5 relative"
       [ngClass]="isDesktopSidebarCollapsed() ? 'px-4 justify-center' : 'px-6'">
-      <div class="flex items-center gap-2">
-        <img src="/taxiterminalen-logos-new/taxiterminal-app-icon.svg" alt="taxiterminalen" class="w-8 h-8 rounded-lg shrink-0">
-        <span
-          class="text-xl font-bold text-gray-900 dark:text-white tracking-tight whitespace-nowrap overflow-hidden transition-all duration-300"
-          [ngClass]="isDesktopSidebarCollapsed() ? 'w-0 opacity-0 hidden' : 'w-auto opacity-100'">taxiterminalen </span>
+      <div class="flex items-center min-w-0">
+        @if (isDesktopSidebarCollapsed()) {
+          <img src="/taxiterminalen-logos-new/taxiterminal-app-icon.png" alt="Taxiterminalen"
+            class="w-8 h-8 shrink-0 dark:hidden">
+          <img src="/taxiterminalen-logos-new/taxiterminal-app-icon-light.png" alt="Taxiterminalen"
+            class="w-8 h-8 shrink-0 hidden dark:block">
+        } @else {
+          <img src="/taxiterminalen-logos-new/taxiterminal-desktop-horizontal.png" alt="Taxiterminalen"
+            class="h-8 w-auto max-w-[168px] object-contain object-left dark:hidden">
+          <img src="/taxiterminalen-logos-new/taxiterminal-desktop-horizontal-light.png" alt="Taxiterminalen"
+            class="h-8 w-auto max-w-[168px] object-contain object-left hidden dark:block">
+        }
       </div>
       <button
         class="hidden md:flex text-gray-400 hover:text-gray-900 dark:hover:text-white absolute -right-3 top-6 bg-white dark:bg-zinc-800 border border-gray-200 dark:border-white/10 rounded-full p-1 shadow-sm z-50 items-center justify-center"

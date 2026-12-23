@@ -6,7 +6,7 @@ import { ProgressBarComponent } from './components/progress-bar/progress-bar.com
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, ToastComponent, ProgressBarComponent, TranslatePipe],
+  imports: [RouterOutlet, ToastComponent, ProgressBarComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

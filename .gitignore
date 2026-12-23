@@ -1,5 +1,6 @@
 # Dependencies
 /node_modules
+/membership-event-app.code-workspace
 /.pnp
 .pnp.js
 
