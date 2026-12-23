@@ -12,7 +12,7 @@ type VerifyState = 'loading' | 'success' | 'already-verified' | 'error' | 'no-to
 @Component({
   selector: 'app-verify-email',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, TranslatePipe],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './verify-email.html',
   styleUrl: './verify-email.scss',
 })

@@ -10,7 +10,7 @@ import { SupportThreadComponent } from '../../../components/support-thread/suppo
 @Component({
   selector: 'app-member-support-conversation',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, SupportThreadComponent, TranslatePipe],
+  imports: [CommonModule, FormsModule, RouterLink, SupportThreadComponent],
   templateUrl: './support-conversation.html',
   styleUrl: './support-conversation.scss'
 })
